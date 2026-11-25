@@ -1,5 +1,5 @@
 import { useEffect, useId, useState } from 'react'
-import type { ComponentProps } from 'react'
+import type { ComponentProps, CSSProperties } from 'react'
 import { Search, Settings } from 'lucide-react'
 import { Button, IconButton, ButtonGroup, CopyButton, LoadingButton, Input, Textarea, Select, SelectTrigger, SelectValue, SelectContent, SelectItem, NativeSelect, NativeSelectOption, Checkbox, RadioGroup, RadioGroupItem, Switch, Slider, NumberInput, DatePicker, Calendar, FileUpload, InputGroup, InputGroupAddon, InputGroupInput, FormField, Label, Stack } from '../../design-system'
 import type { DateRange } from '../../design-system'
@@ -50,7 +50,16 @@ export function RadioGroupDemo({ options: o }: DemoProps) {
   return <RadioGroup orientation={o.variant === 'horizontal' ? 'horizontal' : 'vertical'} defaultValue={o.selected ? 'team' : 'personal'} disabled={o.disabled} aria-label="Typ účtu" className={o.variant === 'horizontal' ? 'flex flex-wrap gap-4' : undefined}>{[['personal', 'Osobní'], ['team', 'Týmový']].map(([value, text]) => <div key={value} className="flex items-center gap-2"><RadioGroupItem value={value} id={`${id}-${value}`} /><Label htmlFor={`${id}-${value}`}>{text}</Label></div>)}</RadioGroup>
 }
 export function SwitchDemo({ options: o }: DemoProps) {
-  const id = useId(); return <div className="flex items-center gap-2"><Switch id={id} defaultChecked={o.selected} disabled={o.disabled} /><Label htmlFor={id}>E-mailová oznámení</Label></div>
+  const id = useId()
+  const [day, setDay] = useState(o.selected)
+  const [reducedMotion, setReducedMotion] = useState(false)
+  const size = o.size as ComponentProps<typeof Switch>['size']
+  if (o.variant !== 'day-night') return <div className="flex items-center gap-2"><Switch id={id} size={size} defaultChecked={o.selected} disabled={o.disabled} /><Label htmlFor={id}>E-mailová oznámení</Label></div>
+  return <Stack gap={2}>
+    <div className="flex flex-wrap items-center gap-2"><Switch id={id} variant="day-night" size={size} checked={day} onCheckedChange={setDay} disabled={o.disabled} style={{ '--axo-effect-day-night-duration': reducedMotion ? '0ms' : undefined } as CSSProperties} /><Label htmlFor={id}>Denní režim</Label><span aria-hidden="true">{day ? 'Sun / Slunce' : 'Moon / Měsíc'}</span></div>
+    <Label htmlFor={`${id}-motion`}><Checkbox id={`${id}-motion`} checked={reducedMotion} onCheckedChange={value => setReducedMotion(value === true)} />Omezit pohyb v ukázce</Label>
+    <p className="text-sm text-muted-foreground">Přepínač nemění motiv katalogu. Systémové omezení pohybu se respektuje vždy.</p>
+  </Stack>
 }
 export function SliderDemo({ options: o }: DemoProps) {
   const [value, setValue] = useState(o.variant === 'range' ? [25, 75] : [50])

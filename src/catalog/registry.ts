@@ -2,6 +2,8 @@ import * as Actions from './examples/ActionsForms'
 import * as Navigation from './examples/Navigation'
 import * as Display from './examples/DisplayFeedback'
 import * as Overlays from './examples/OverlaysLayout'
+import { DownloadButtonDemo } from './examples/DownloadButtonDemo'
+import { ImageCompareDemo } from './examples/ImageCompareDemo'
 import type { ComponentDocumentation } from './docs/types'
 
 type Definition = Pick<ComponentDocumentation, 'id' | 'name' | 'category' | 'description' | 'kind' | 'variants' | 'sizes' | 'controls' | 'props' | 'code' | 'source' | 'demo'> & { guidance: string }
@@ -101,6 +103,20 @@ export const componentRegistry: readonly ComponentDocumentation[] = [
     demo: Actions.LoadingButtonDemo,
   }),
   documentComponent({
+    id: "download-button",
+    name: "Animated Download Button",
+    category: "Buttons & Actions",
+    description: "Download pill se smrštěním do animovaného kruhu a trvale kruhovým Done. Skutečnou operaci i dokončení řídí aplikace.",
+    kind: "composition",
+    variants: ["idle", "downloading", "done", "error"],
+    sizes: ["default", "lg"],
+    controls: ["disabled"],
+    props: [{"name": "status", "type": "idle | downloading | done | error", "description": "Povinný řízený stav; komponenta nemá časovač dokončení"}, {"name": "size", "type": "default | lg", "description": "Default 180 × 48 px, kruh 48 px; Large 220 × 56 px, kruh 56 px"}, {"name": "onDownload", "type": "() => void", "description": "Požadavek spuštění nebo retry; host nastaví downloading a následný skutečný výsledek"}, {"name": "label", "type": "string", "description": "Idle popisek, výchozí Download"}, {"name": "messages", "type": "Partial<DownloadButtonMessages>", "description": "Lokalizace downloading, done, error a retry"}, {"name": "disabled", "type": "boolean", "description": "Nativně nedostupné tlačítko"}, {"name": "frameClassName", "type": "string", "description": "Rozložení stabilního obalu, který rezervuje místo i po smrštění"}],
+    code: "import { DownloadButton } from \"@/design-system\"\nimport type { DownloadStatus } from \"@/design-system\"\n\n// Stav patří aplikaci; tato komponenta nic sama nestahuje.\n<DownloadButton status={status} onDownload={startDownload} />\n// startDownload nastaví downloading, aplikace později hlásí done nebo error.\n// Explicitní reset je setStatus('idle').",
+    guidance: "Idle a error spouštějí onDownload; aplikace musí aktualizovat status. Během downloading a done se aktivace blokuje, focus zůstává zachovaný. Čtverec je dekorativní indikátor, nikoli Stop. Výplň je neurčitá, bez skutečných procent. Dokončení oznamuje samostatný polite status. Pro opakování host explicitně nastaví idle. Katalog má zvlášť označenou volitelnou simulaci.",
+    demo: DownloadButtonDemo,
+  }),
+  documentComponent({
     id: "input",
     name: "Text Input",
     category: "Inputs & Forms",
@@ -194,15 +210,15 @@ export const componentRegistry: readonly ComponentDocumentation[] = [
     id: "switch",
     name: "Switch",
     category: "Inputs & Forms",
-    description: "Okamžité zapnutí nebo vypnutí funkce.",
+    description: "Okamžité zapnutí nebo vypnutí funkce. Standardní Switch nebo speciální Day/Night varianta s proměnou měsíce ve slunce.",
     kind: "component",
-    variants: [],
-    sizes: [],
+    variants: ["default", "day-night"],
+    sizes: ["default", "sm"],
     controls: ["disabled", "selected"],
-    props: [{"name": "checked / defaultChecked", "type": "boolean", "description": "Stav"}, {"name": "onCheckedChange", "type": "callback", "description": "Změna"}, {"name": "disabled", "type": "boolean", "description": "Nedostupné"}],
-    code: "import { Switch } from \"@/design-system\"\n\n<Switch aria-label=\"Oznámení\" />",
+    props: [{"name": "variant", "type": "default | day-night", "description": "Standardní jezdec nebo Moon (unchecked) / Sun (checked); nemění globální téma"}, {"name": "checked / defaultChecked", "type": "boolean", "description": "Řízený nebo počáteční stav"}, {"name": "onCheckedChange", "type": "callback", "description": "Změna"}, {"name": "size", "type": "default | sm", "description": "Dráha 60 × 30 nebo 48 × 24 px"}, {"name": "disabled", "type": "boolean", "description": "Nedostupné"}],
+    code: "import { Switch } from \"@/design-system\"\n\n<Switch aria-label=\"Oznámení\" />\n<Switch variant=\"day-night\" aria-label=\"Denní režim\" />\n// checked = Sun, unchecked = Moon; stav konkrétní obrazovky řídí spotřebitel.",
     source: "https://ui.shadcn.com/docs/components/radix/switch",
-    guidance: "Popisek má popisovat nastavovanou funkci.",
+    guidance: "Popisek popisuje nastavovanou funkci a nemění se se stavem. Tab zobrazí focus, mezerník nebo kliknutí na přepínač/popisek změní stav. Selected, Disabled a motiv ověřte ovladači katalogu. Day/Night mapuje unchecked na Moon a checked na Sun, má vlastní 500ms přechod a neovládá ThemeProvider. Omezit pohyb lze v ukázce; systémové prefers-reduced-motion vždy mění stav okamžitě.",
     demo: Actions.SwitchDemo,
   }),
   documentComponent({
@@ -490,6 +506,35 @@ export const componentRegistry: readonly ComponentDocumentation[] = [
     guidance: "Karta není automaticky klikací plocha.",
     demo: Display.CardDemo,
   }),
+  {
+    ...documentComponent({
+      id: 'image-compare',
+      name: 'ImageCompare',
+      category: 'Data Display',
+      description: 'Interaktivní Before/After se stabilní geometrií obrázků, tažením a klávesnicí.',
+      kind: 'component',
+      variants: [], sizes: [], controls: [],
+      props: [
+        { name: 'beforeSrc / afterSrc', type: 'string', description: 'Zdroje obrázků; před je vlevo, po vpravo' },
+        { name: 'beforeAlt / afterAlt', type: 'string', description: 'Alternativní text každého obrázku' },
+        { name: 'value / defaultValue', type: 'number', description: 'Řízená nebo výchozí pozice 0–100; výchozí 50' },
+        { name: 'onValueChange', type: '(value: number) => void', description: 'Změna tažením nebo klávesnicí; řízený reset přes value={50}' },
+        { name: 'beforeLabel / afterLabel', type: 'string', description: 'Volitelné lokalizovatelné popisky' },
+        { name: 'aspectRatio / style / className', type: 'CSSProperties / string', description: 'Poměr rámečku a rozměry; výchozí 16:9, šířka 100 %' },
+        { name: 'fit / objectPosition', type: 'cover | contain / CSSProperties', description: 'Společná geometrie obou obrázků; výchozí cover / center' },
+        { name: 'aria-label / aria-labelledby / getValueText', type: 'string / (value: number) => string', description: 'Lokalizace názvu a hodnoty slideru' },
+      ],
+      code: 'import { useState } from "react"\nimport { Button, ImageCompare } from "@/design-system"\n\nconst [position, setPosition] = useState(50)\n\n<ImageCompare beforeSrc="/before.jpg" afterSrc="/after.jpg"\n  beforeAlt="Původní fotografie" afterAlt="Upravená fotografie"\n  beforeLabel="Před" afterLabel="Po" aria-label="Porovnání fotografie"\n  value={position} onValueChange={setPosition} aspectRatio="16 / 9" />\n<Button onClick={() => setPosition(50)}>Reset na 50 %</Button>',
+      guidance: 'Tažení začíná pouze na lince nebo úchytu. Hover pozici nemění. Oba obrázky sdílejí fit a objectPosition; cover může ořezávat, contain přidává volné místo. Pro přesné zarovnání připravte zdroje se stejným výřezem. Jednoduchou alternativu k tažení poskytne host přes řízenou hodnotu (například číselné pole v ukázce).',
+      demo: ImageCompareDemo,
+    }),
+    states: ['Default', 'Hover', 'Active / Dragging', 'Focus Visible', 'Light / Dark', 'Reduced Motion'],
+    accessibility: {
+      semantics: ['Jeden horizontální slider s rozsahem 0–100 a dvěma obrázky s alternativními texty.'],
+      keyboard: ['Tab: úchyt. Šipky: 1 %, Shift + šipky: 10 %, Home: 0 %, End: 100 %.'],
+      labeling: ['Lokalizujte aria-label a případně getValueText; popisky Před / Po jsou volitelné.', 'Číselné pole ukazuje alternativu ovládání bez tažení.'],
+    },
+  },
   documentComponent({
     id: "badge",
     name: "Badge",
@@ -704,15 +749,15 @@ export const componentRegistry: readonly ComponentDocumentation[] = [
     id: "spinner",
     name: "Spinner",
     category: "Feedback",
-    description: "Indikace probíhající operace.",
+    description: "Indikace probíhající operace: kruhový Spinner nebo AXO Three Body Loader.",
     kind: "component",
-    variants: [],
+    variants: ["default", "three-body"],
     sizes: ["default", "sm", "lg"],
     controls: [],
-    props: [{"name": "aria-label", "type": "string", "description": "Popis operace"}, {"name": "className", "type": "string", "description": "Rozměr"}],
-    code: "import { Spinner } from \"@/design-system\"\n\n<Spinner aria-label=\"Načítání\" />",
+    props: [{"name": "variant", "type": "default | three-body", "description": "Původní kruh nebo tři obíhající body"}, {"name": "size", "type": "sm | default | lg", "description": "Kruh 12/16/32 px; Three Body 24/36/48 px"}, {"name": "aria-label", "type": "string", "description": "Kontextový popis právě probíhající operace"}, {"name": "className", "type": "string", "description": "Volitelný přepis velikosti nebo barvy"}],
+    code: "import { Spinner } from \"@/design-system\"\n\n<Spinner variant=\"three-body\" size=\"default\" aria-label=\"Načítání obsahu projektu\" />\n\n{/* S viditelným stavovým textem neoznamujte načítání dvakrát. */}\n<div role=\"status\">\n  <Spinner variant=\"three-body\" size=\"sm\" aria-hidden=\"true\" />\n  Načítání obsahu projektu…\n</div>",
     source: "https://ui.shadcn.com/docs/components/radix/spinner",
-    guidance: "Ve skupině se srozumitelným textem může být ikona aria-hidden.",
+    guidance: "Pojmenujte operaci přes aria-label nebo aria-labelledby. S viditelným stavovým textem použijte aria-hidden na Spinneru. Three Body je dekorativní SVG v jednom statusu, není ovládací prvek; při prefers-reduced-motion zůstávají tři statické body. Pro známý průběh použijte Progress.",
     demo: Display.SpinnerDemo,
   }),
   documentComponent({

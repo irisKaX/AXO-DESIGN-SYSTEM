@@ -1,0 +1,43 @@
+/* Native scrollbars only. Base-layer priority preserves component/utility rules
+   that intentionally hide scrollbars, including Radix ScrollArea viewports. */
+@layer base {
+  /* Accessibility preferences and touch-first devices keep platform rendering.
+     No overflow, gutter, scroll behavior, visibility or panel dimensions change. */
+  @media (forced-colors: none) and (prefers-contrast: no-preference) and (pointer: fine) {
+    /* Standard styling preserves the platform's overlay/auto-hide behavior.
+       Native shape, exact thin width and interaction feedback belong to the UA. */
+    @supports (scrollbar-width: thin) and (scrollbar-color: auto) {
+      :where(*) {
+        scrollbar-width: thin;
+        scrollbar-color: var(--axo-scrollbar-thumb) var(--axo-scrollbar-track);
+      }
+    }
+
+    /* Legacy fallback only. Avoid explicit width/height: these can force overlay
+       scrollbars into classic gutters even when the OS prefers auto-hiding. */
+    @supports not ((scrollbar-width: thin) and (scrollbar-color: auto)) {
+      :where(*)::-webkit-scrollbar {
+        max-width: var(--axo-scrollbar-size);
+        max-height: var(--axo-scrollbar-size);
+      }
+
+      :where(*)::-webkit-scrollbar-track,
+      :where(*)::-webkit-scrollbar-corner {
+        background: var(--axo-scrollbar-track);
+      }
+
+      :where(*)::-webkit-scrollbar-thumb {
+        border-radius: var(--axo-radius-full);
+        background: var(--axo-scrollbar-thumb);
+      }
+
+      :where(*)::-webkit-scrollbar-thumb:hover {
+        background: var(--axo-scrollbar-thumb-hover);
+      }
+
+      :where(*)::-webkit-scrollbar-thumb:active {
+        background: var(--axo-scrollbar-thumb-active);
+      }
+    }
+  }
+}

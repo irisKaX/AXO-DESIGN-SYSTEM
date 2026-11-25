@@ -8,6 +8,16 @@
   --axo-effect-orbital-blur: var(--axo-border-width-1);
   --axo-effect-orbital-opacity: 0.6;
   --axo-effect-orbital-hover-opacity: 0.7;
+  --axo-effect-spinner-orbit-duration: 2000ms;
+  --axo-effect-spinner-dot-duration: 800ms;
+  --axo-effect-spinner-easing: ease-in-out;
+  /* Decorative switch roles reuse the existing AXO palette, not status meaning. */
+  --axo-effect-day-night-moon-background: var(--axo-purple-900);
+  --axo-effect-day-night-sun-background: var(--axo-purple-700);
+  --axo-effect-day-night-accent: var(--axo-amber-500);
+  --axo-effect-day-night-duration: 500ms;
+  --axo-effect-download-morph-duration: calc(var(--axo-duration-normal) * 2);
+  --axo-effect-download-cycle-duration: var(--axo-effect-orbital-duration);
 }
 
 @media (prefers-reduced-motion: reduce) {

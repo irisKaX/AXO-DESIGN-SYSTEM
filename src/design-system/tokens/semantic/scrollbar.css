@@ -1,0 +1,13 @@
+:root,
+[data-axo-theme='light'] {
+  --axo-scrollbar-size: 6px;
+  --axo-scrollbar-track: transparent;
+  --axo-scrollbar-thumb: var(--axo-color-primary);
+  --axo-scrollbar-thumb-hover: var(--axo-color-primary-hover);
+  --axo-scrollbar-thumb-active: var(--axo-color-primary-pressed);
+}
+
+[data-axo-theme='dark'] {
+  --axo-scrollbar-thumb-hover: var(--axo-purple-400);
+  --axo-scrollbar-thumb-active: var(--axo-purple-300);
+}

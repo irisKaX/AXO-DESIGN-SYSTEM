@@ -1,0 +1,38 @@
+/* SVG coordinates scale with the reserved host size; only artwork moves. */
+.axo-spinner-orbit {
+  transform-box: view-box;
+  transform-origin: center;
+  animation: axo-spinner-three-body-rotate var(--axo-effect-spinner-orbit-duration) linear infinite;
+}
+
+.axo-spinner-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: axo-spinner-three-body-shift var(--axo-effect-spinner-dot-duration) var(--axo-effect-spinner-easing) infinite;
+}
+
+.axo-spinner-orbit > g:nth-child(2) > .axo-spinner-dot {
+  animation-delay: calc(var(--axo-effect-spinner-dot-duration) / -3);
+}
+
+.axo-spinner-orbit > g:nth-child(3) > .axo-spinner-dot {
+  animation-delay: calc(var(--axo-effect-spinner-dot-duration) * -2 / 3);
+}
+
+@keyframes axo-spinner-three-body-rotate {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes axo-spinner-three-body-shift {
+  0%, 100% { transform: translateY(0) scale(1); opacity: 1; }
+  50% { transform: translateY(4px) scale(0.65); opacity: 0.5; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .axo-spinner-orbit,
+  .axo-spinner-dot {
+    animation: none;
+    transform: none;
+    opacity: 1;
+  }
+}

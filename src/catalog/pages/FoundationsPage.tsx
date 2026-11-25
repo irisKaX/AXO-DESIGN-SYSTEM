@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Check, Search, Settings, X } from 'lucide-react'
 import { useTheme } from '../../design-system'
 import { foundationGroups } from '../foundations'
+import { ScrollbarDemo } from '../examples/ScrollbarDemo'
 import styles from '../Catalog.module.css'
 
 export function FoundationsPage({ groupId }: { groupId?: string }) {
@@ -21,6 +22,7 @@ export function FoundationsPage({ groupId }: { groupId?: string }) {
       <a href="#foundations">Vše</a>
       {foundationGroups.map(group => <a key={group.id} href={`#foundations/${group.id}`} aria-current={groupId === group.id ? 'page' : undefined}>{group.title}</a>)}
       <a href="#foundations/theme">Theme</a>
+      <a href="#foundations/scrollbar">Scrollbar</a>
     </nav>
     {(!groupId || groupId === 'theme') && <section className={styles.tokenGroup}>
       <h2>Dark / Light / System Theme</h2>
@@ -43,6 +45,10 @@ export function FoundationsPage({ groupId }: { groupId?: string }) {
         })}</ul>
       </section>)}
     </div>
-    {groupId && groupId !== 'theme' && !groups.length && <p>Tato foundation neexistuje. Vyberte položku z přehledu.</p>}
+    {(!groupId || groupId === 'scrollbar') && <section className={styles.tokenGroup}>
+      <h2>AXO Scrollbar</h2>
+      <ScrollbarDemo />
+    </section>}
+    {groupId && !['theme', 'scrollbar'].includes(groupId) && !groups.length && <p>Tato foundation neexistuje. Vyberte položku z přehledu.</p>}
   </>
 }

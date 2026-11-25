@@ -1,0 +1,187 @@
+@layer components {
+  .axo-download-frame {
+    position: relative;
+    display: inline-block;
+    vertical-align: middle;
+    width: var(--axo-download-width);
+    height: var(--axo-download-height);
+    max-width: 100%;
+    min-height: 44px;
+    container-type: inline-size;
+    --axo-download-current-accent: var(--axo-download-accent);
+    --axo-download-disc-offset: calc((var(--axo-download-height) - var(--axo-download-disc-size)) / 2 - var(--axo-border-width-2));
+  }
+
+  .axo-download-frame[data-size='lg'] {
+    --axo-download-width: calc(var(--axo-space-1) * 55);
+    --axo-download-height: calc(var(--axo-space-12) + var(--axo-space-2));
+    --axo-download-disc-size: calc(var(--axo-space-10) + var(--axo-space-1));
+    --axo-download-icon-size: var(--axo-icon-size-lg);
+    --axo-download-font-size: var(--axo-font-size-md);
+    --axo-download-square-size: calc(var(--axo-space-1) * 3.5);
+    --axo-download-dot-size: calc(var(--axo-space-1) * 1.75);
+  }
+
+  .axo-download-button {
+    width: 100%;
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+.axo-download-frame[data-status='downloading'] .axo-download-button,
+.axo-download-frame[data-status='done'] .axo-download-button {
+  width: var(--axo-download-height);
+}
+
+.axo-download-frame[data-status='done'] {
+  --axo-download-current-accent: var(--axo-download-success);
+}
+
+.axo-download-frame[data-status='error'] {
+  --axo-download-current-accent: var(--axo-download-danger);
+}
+
+.axo-download-frame[data-disabled] { cursor: not-allowed; }
+
+.axo-download-surface {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  background: var(--axo-download-surface);
+  border: var(--axo-border-width-2) solid var(--axo-download-current-accent);
+  pointer-events: none;
+  transition: border-color var(--axo-effect-download-morph-duration) var(--axo-effect-easing);
+}
+
+.axo-download-disc {
+  position: absolute;
+  /* Keep the disc centered in the final circle, independent of pill width. */
+  inset-block-start: var(--axo-download-disc-offset);
+  inset-inline-start: var(--axo-download-disc-offset);
+  width: var(--axo-download-disc-size);
+  height: var(--axo-download-disc-size);
+  overflow: hidden;
+  border-radius: var(--axo-radius-full);
+  background: var(--axo-download-current-accent);
+  transition: background-color var(--axo-effect-download-morph-duration) var(--axo-effect-easing);
+}
+
+.axo-download-frame[data-status='downloading'] .axo-download-disc {
+  background: var(--axo-download-inset);
+}
+
+.axo-download-arrow {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  max-width: var(--axo-download-icon-size);
+  max-height: var(--axo-download-icon-size);
+  stroke-width: 2;
+  transition: opacity var(--axo-duration-normal) var(--axo-effect-easing);
+}
+
+.axo-download-square {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: var(--axo-download-square-size);
+  height: var(--axo-download-square-size);
+  border-radius: calc(var(--axo-radius-sm) / 2);
+  background: var(--axo-download-foreground);
+  opacity: 0;
+  transition: opacity var(--axo-duration-normal) var(--axo-effect-easing);
+}
+
+.axo-download-label {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: max(calc(var(--axo-download-height) + var(--axo-space-2) - var(--axo-border-width-2)), calc(40cqi - var(--axo-border-width-2)));
+  max-width: 55cqi;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transform: translateY(-50%);
+  font-size: var(--axo-download-font-size);
+  font-weight: var(--axo-font-weight-regular);
+  line-height: var(--axo-line-height-tight);
+  transition: opacity var(--axo-duration-normal) var(--axo-effect-easing);
+}
+
+.axo-download-frame:is([data-status='downloading'], [data-status='done']) :is(.axo-download-label, .axo-download-arrow) {
+  opacity: 0;
+}
+
+.axo-download-frame[data-status='downloading'] .axo-download-square { opacity: 1; }
+
+.axo-download-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--axo-download-current-accent);
+  transform: translateY(-85%);
+  opacity: 0;
+}
+
+.axo-download-orbit {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  width: var(--axo-download-height);
+  height: var(--axo-download-height);
+  border-radius: var(--axo-radius-full);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.axo-download-dot {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  width: var(--axo-download-dot-size);
+  height: var(--axo-download-dot-size);
+  border-radius: var(--axo-radius-full);
+  background: var(--axo-download-foreground);
+  transform: translate(-50%, -50%) translateY(calc((var(--axo-download-height) - var(--axo-border-width-2)) / 2));
+}
+
+.axo-download-frame[data-status='downloading'] .axo-download-orbit {
+  opacity: 1;
+  animation: axo-download-orbit var(--axo-effect-download-cycle-duration) linear infinite;
+}
+
+.axo-download-frame[data-status='downloading'] .axo-download-fill {
+  opacity: 1;
+  animation: axo-download-fill var(--axo-effect-download-cycle-duration) ease-in-out infinite alternate;
+}
+
+.axo-download-button:disabled :is(.axo-download-orbit, .axo-download-fill) { animation-play-state: paused; }
+
+@keyframes axo-download-orbit { to { transform: rotate(360deg); } }
+@keyframes axo-download-fill { to { transform: translateY(-15%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .axo-download-button,
+  .axo-download-surface,
+  .axo-download-disc,
+  .axo-download-label,
+  .axo-download-arrow,
+  .axo-download-square { transition: none; }
+
+  .axo-download-orbit,
+  .axo-download-fill { animation: none !important; }
+
+  .axo-download-frame[data-status='downloading'] .axo-download-fill { transform: translateY(-50%); }
+}
+
+@media (forced-colors: active) {
+  .axo-download-surface { background: ButtonFace; border-color: ButtonText; }
+  .axo-download-disc { background: Highlight; }
+  .axo-download-arrow { color: HighlightText; }
+  .axo-download-square,
+  .axo-download-dot {
+    background: ButtonText;
+    outline: var(--axo-border-width-2) solid ButtonFace;
+  }
+  .axo-download-fill { background: Highlight; }
+  .axo-download-frame[data-status='done'] .axo-download-disc { background: Highlight; }
+}

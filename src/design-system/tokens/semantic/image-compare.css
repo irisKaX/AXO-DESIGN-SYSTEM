@@ -1,0 +1,17 @@
+:root,
+[data-axo-theme] {
+  /* Image-independent control and label surfaces preserve legibility over photos. */
+  --axo-compare-surface: var(--axo-color-surface-elevated);
+  --axo-compare-foreground: var(--axo-color-text-primary);
+  --axo-compare-border: var(--axo-color-border-control);
+  --axo-compare-light-purple: var(--axo-color-primary);
+  --axo-compare-light-blue: var(--axo-color-secondary);
+  --axo-compare-light-core: var(--axo-neutral-0);
+  --axo-compare-light-spread: var(--axo-space-4);
+  --axo-compare-light-opacity: 0.65;
+  --axo-compare-light-hover-opacity: 0.85;
+  --axo-compare-light-active-opacity: 1;
+  --axo-compare-hit-size: var(--axo-space-12);
+  --axo-compare-thumb-size: var(--axo-space-10);
+  --axo-compare-thumb-active-size: calc(var(--axo-space-10) - var(--axo-border-width-2));
+}

@@ -38,14 +38,17 @@ function ScrollBar({
       data-orientation={orientation}
       orientation={orientation}
       className={cn(
-        "flex touch-none p-px transition-colors select-none data-horizontal:h-2.5 data-horizontal:flex-col data-horizontal:border-t data-horizontal:border-t-transparent data-vertical:h-full data-vertical:w-2.5 data-vertical:border-l data-vertical:border-l-transparent",
+        "flex touch-none justify-center bg-(--axo-scrollbar-track) p-px transition-colors select-none data-horizontal:h-2.5 data-horizontal:flex-col data-horizontal:border-t data-horizontal:border-t-transparent data-vertical:h-full data-vertical:w-2.5 data-vertical:border-l data-vertical:border-l-transparent",
         className
       )}
       {...props}
     >
       <ScrollAreaPrimitive.ScrollAreaThumb
         data-slot="scroll-area-thumb"
-        className="relative flex-1 rounded-full bg-border"
+        className={cn(
+          "relative flex-1 rounded-(--axo-radius-full) bg-(--axo-scrollbar-thumb) hover:bg-(--axo-scrollbar-thumb-hover) active:bg-(--axo-scrollbar-thumb-active) forced-colors:bg-[CanvasText] forced-colors:hover:bg-[Highlight] forced-colors:active:bg-[Highlight]",
+          orientation === "vertical" ? "max-w-(--axo-scrollbar-size)" : "max-h-(--axo-scrollbar-size)"
+        )}
       />
     </ScrollAreaPrimitive.ScrollAreaScrollbar>
   )

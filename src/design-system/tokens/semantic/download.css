@@ -1,0 +1,16 @@
+:root {
+  /* Preserve the reference's dark face in either application theme. */
+  --axo-download-surface: var(--axo-neutral-800);
+  --axo-download-foreground: var(--axo-neutral-0);
+  --axo-download-accent: color-mix(in srgb, var(--axo-color-primary) 75%, var(--axo-color-secondary));
+  --axo-download-inset: color-mix(in srgb, var(--axo-download-accent) 60%, var(--axo-download-surface));
+  --axo-download-success: var(--axo-color-success);
+  --axo-download-danger: var(--axo-color-danger);
+  --axo-download-width: calc(var(--axo-space-1) * 45);
+  --axo-download-height: var(--axo-space-12);
+  --axo-download-disc-size: calc(var(--axo-space-10) - var(--axo-border-width-2));
+  --axo-download-icon-size: var(--axo-icon-size-md);
+  --axo-download-font-size: var(--axo-font-size-sm);
+  --axo-download-square-size: var(--axo-space-3);
+  --axo-download-dot-size: calc(var(--axo-space-1) * 1.5);
+}

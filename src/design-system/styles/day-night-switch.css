@@ -1,0 +1,33 @@
+/* Only the optional artwork: track, thumb movement, state and semantics
+   remain in the shared Switch. The inset shape never paints outside the thumb. */
+.axo-switch-day-night-thumb::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset calc(var(--axo-switch-thumb-size) / 3)
+    calc(var(--axo-switch-thumb-size) / -6) 0 0
+    var(--axo-effect-day-night-accent);
+  transition: box-shadow var(--axo-effect-day-night-duration) var(--axo-effect-easing);
+}
+
+.axo-switch-day-night[data-state='checked'] .axo-switch-day-night-thumb::before {
+  box-shadow: inset calc(var(--axo-switch-thumb-size) * 0.625)
+    calc(var(--axo-switch-thumb-size) / -6) 0
+    calc(var(--axo-switch-thumb-size) * 0.625)
+    var(--axo-effect-day-night-accent);
+}
+
+/* Forced palettes suppress box-shadow. Keep only this decorative shape's
+   paint, using the user's system colors; the control itself stays automatic. */
+@media (forced-colors: active) {
+  .axo-switch-day-night-thumb::before {
+    forced-color-adjust: none;
+    --axo-effect-day-night-accent: ButtonText;
+  }
+
+  .axo-switch-day-night:disabled .axo-switch-day-night-thumb::before {
+    --axo-effect-day-night-accent: GrayText;
+  }
+}

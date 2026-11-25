@@ -1,0 +1,152 @@
+.axo-image-compare {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-width: var(--axo-compare-hit-size);
+  min-height: var(--axo-compare-hit-size);
+  border-radius: var(--axo-radius-lg);
+  background: var(--axo-color-surface-inset);
+}
+
+.axo-image-compare-viewport,
+.axo-image-compare-before,
+.axo-image-compare-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.axo-image-compare-viewport {
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.axo-image-compare-before {
+  background: var(--axo-color-surface-inset);
+  clip-path: inset(0 calc(100% - var(--axo-compare-position)) 0 0);
+}
+
+.axo-image-compare-image {
+  display: block;
+  max-width: none;
+  pointer-events: none;
+  user-select: none;
+}
+
+.axo-image-compare-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--axo-compare-position);
+  width: var(--axo-border-width-2);
+  transform: translateX(-50%);
+  pointer-events: none;
+  background: var(--axo-compare-light-core);
+  box-shadow: 0 0 var(--axo-space-1) var(--axo-compare-light-purple);
+}
+
+.axo-image-compare-divider::before {
+  content: '';
+  position: absolute;
+  inset: 0 calc(-1 * var(--axo-compare-light-spread));
+  background: linear-gradient(180deg, var(--axo-compare-light-purple), var(--axo-compare-light-blue));
+  mask-image: radial-gradient(ellipse at center, black, transparent 70%);
+  opacity: var(--axo-compare-light-opacity);
+  transition: opacity var(--axo-effect-duration) var(--axo-effect-easing);
+  z-index: -1;
+}
+
+.axo-image-compare-divider::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--axo-compare-light-core);
+}
+
+.axo-image-compare-rail {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: clamp(calc(var(--axo-compare-hit-size) / 2), var(--axo-compare-position), calc(100% - var(--axo-compare-hit-size) / 2));
+  width: var(--axo-compare-hit-size);
+  transform: translateX(-50%);
+  display: grid;
+  place-items: center;
+  cursor: ew-resize;
+  touch-action: none;
+  user-select: none;
+}
+
+.axo-image-compare-thumb {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: var(--axo-compare-thumb-size);
+  height: var(--axo-compare-thumb-size);
+  border: var(--axo-border-width-1) solid var(--axo-compare-border);
+  border-radius: var(--axo-radius-full);
+  background: var(--axo-compare-surface);
+  color: var(--axo-compare-foreground);
+  box-shadow: var(--axo-effect-shadow-overlay);
+  transition: width var(--axo-effect-duration) var(--axo-effect-easing), height var(--axo-effect-duration) var(--axo-effect-easing);
+}
+
+.axo-image-compare-thumb svg {
+  width: var(--axo-icon-size-md);
+  height: var(--axo-icon-size-md);
+}
+
+/* A neutral backing keeps the single global focus outline legible over images. */
+.axo-image-compare-thumb:focus-visible::before {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--axo-space-1));
+  border-radius: inherit;
+  background: var(--axo-compare-surface);
+  z-index: -1;
+}
+
+.axo-image-compare:has(.axo-image-compare-rail:hover) .axo-image-compare-divider::before,
+.axo-image-compare:has(.axo-image-compare-thumb:focus-visible) .axo-image-compare-divider::before {
+  opacity: var(--axo-compare-light-hover-opacity);
+}
+
+.axo-image-compare[data-dragging] .axo-image-compare-divider::before {
+  opacity: var(--axo-compare-light-active-opacity);
+}
+
+.axo-image-compare[data-dragging] .axo-image-compare-thumb {
+  width: var(--axo-compare-thumb-active-size);
+  height: var(--axo-compare-thumb-active-size);
+}
+
+.axo-image-compare-label {
+  position: absolute;
+  top: var(--axo-space-3);
+  max-width: calc(50% - var(--axo-space-6));
+  overflow-wrap: anywhere;
+  padding: var(--axo-space-1) var(--axo-space-2);
+  border-radius: var(--axo-radius-sm);
+  color: var(--axo-compare-foreground);
+  background: var(--axo-compare-surface);
+  font-size: var(--axo-type-caption-size);
+  box-shadow: var(--axo-effect-shadow-raised);
+  pointer-events: none;
+}
+
+.axo-image-compare-label-before { left: var(--axo-space-3); }
+.axo-image-compare-label-after { right: var(--axo-space-3); }
+
+@media (prefers-reduced-motion: reduce) {
+  .axo-image-compare-thumb,
+  .axo-image-compare-divider::before { transition: none; }
+}
+
+@media (forced-colors: active) {
+  .axo-image-compare-divider { background: CanvasText; box-shadow: none; }
+  .axo-image-compare-divider::after { background: CanvasText; }
+  .axo-image-compare-divider::before { display: none; }
+  .axo-image-compare-thumb { border-color: ButtonText; }
+}
