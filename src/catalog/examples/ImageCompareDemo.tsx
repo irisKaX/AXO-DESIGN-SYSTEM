@@ -39,8 +39,8 @@ export function ImageCompareDemo() {
       <Label htmlFor={`${id}-portrait`}><Checkbox id={`${id}-portrait`} checked={portrait} onCheckedChange={value => setPortrait(value === true)} />Odlišný poměr zdroje Po (4:5)</Label>
     </div>
     <ImageCompare
-      beforeSrc="/demo/image-compare/before.jpg"
-      afterSrc={portrait ? '/demo/image-compare/after-portrait.jpg' : '/demo/image-compare/after.jpg'}
+      beforeSrc={`${import.meta.env.BASE_URL}demo/image-compare/before.jpg`}
+      afterSrc={`${import.meta.env.BASE_URL}demo/image-compare/${portrait ? "after-portrait.jpg" : "after.jpg"}`}
       beforeAlt="Horský masiv — černobílá méně kvalitní demo fotografie"
       afterAlt="Stejný horský masiv — barevná detailní demo fotografie"
       beforeLabel={labels ? 'Před' : undefined} afterLabel={labels ? 'Po' : undefined}
